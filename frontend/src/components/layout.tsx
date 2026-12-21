@@ -10,11 +10,7 @@ export default function Layout({ children }: LayoutProps) {
     return (
         <div className="site-container">
             <Navbar />
-
-            <main>
-                {children}
-            </main>
-
+            <main>{children}</main>
             <Footer />
         </div>
     )

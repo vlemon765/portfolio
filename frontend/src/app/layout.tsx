@@ -2,8 +2,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Layout from "../components/layout";
-import Navbar from "../components/navbar";
-import Footer from "../components/footer";
 
 export const metadata: Metadata = {
     title: "My Portfolio",
@@ -14,9 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     return (
         <html lang="en">
             <body>
-                <Navbar />
                 <Layout>{children}</Layout>
-                <Footer />
             </body>
         </html>
     );
