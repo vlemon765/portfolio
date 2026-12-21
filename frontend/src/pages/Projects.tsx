@@ -3,7 +3,7 @@ type Project = {
     title: string;
     description: string;
     projectType: string;
-    techStack: string[];
+    skills: string[];
     groupSize?: number;
     date?: string;
     githubUrl?: string;
@@ -15,7 +15,7 @@ const projects: Project[] = [
         title: "Personal Portfolio",
         description: "A website to introduce myself and share my projects.",
         projectType: "Web application",
-        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
         githubUrl: "https://github.com/vlemon765/portfolio",
     },
 ];
@@ -32,7 +32,7 @@ export default function Projects() {
                         <h2>{project.title}</h2>
                         <p>{project.description}</p>
                         <ul className="project-tech-list" aria-label="Technologies used">
-                            {project.techStack.map((technology) => (
+                            {project.skills.map((technology) => (
                                 <li key={technology}>{technology}</li>
                             ))}
                         </ul>
