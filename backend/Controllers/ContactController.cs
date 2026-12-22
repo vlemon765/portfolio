@@ -1,6 +1,8 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.RateLimiting;
 using PortfolioAPI.Data;
 using PortfolioAPI.Models;
 
@@ -13,31 +15,46 @@ public class ContactController(PortfolioDbContext context) : ControllerBase
     private readonly PortfolioDbContext _context = context;
 
     // GET: api/contacts
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Contacts>>> GetContacts()
     {
-        return await _context.Contacts.ToListAsync();
+        return await _context.Contacts
+            .OrderByDescending(contact => contact.Date)
+            .ThenByDescending(contact => contact.Id)
+            .ToListAsync();
     }
 
     // GET: api/contacts/id
+    [Authorize(Roles = "Admin")]
     [HttpGet("{id}")]
-    public async Task<ActionResult<Contacts>> GetProject(int id)
+    public async Task<ActionResult<Contacts>> GetContact(int id)
     {
-        var project = await _context.Contacts.FindAsync(id);
+        var contact = await _context.Contacts.FindAsync(id);
 
-        if (project == null)
+        if (contact == null)
             return NotFound();
 
-        return project;
+        return contact;
     }
 
     // POST: api/contacts
+    [AllowAnonymous]
+    [EnableRateLimiting("contact-submission")]
     [HttpPost]
-    public async Task<ActionResult<Contacts>> CreateProject(Contacts contact)
+    public async Task<IActionResult> SubmitContact(ContactSubmission submission, CancellationToken cancellationToken)
     {
-        _context.Contacts.Add(contact);
-        await _context.SaveChangesAsync();
+        var contact = new Contacts
+        {
+            Name = submission.Name.Trim(),
+            Email = submission.Email.Trim(),
+            Date = DateTime.UtcNow,
+            Message = submission.Message.Trim()
+        };
 
-        return CreatedAtAction(nameof(GetProject), new { id = contact.Id }, contact);
+        _context.Contacts.Add(contact);
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return Ok(new { message = "Thanks for reaching out. Your message has been saved for review." });
     }
 }

@@ -154,6 +154,237 @@ body,
   opacity: 0.7;
 }
 
+.contact-page {
+  width: min(100% - 2rem, 42rem);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.contact-page h1 {
+  margin-top: 0;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.375rem;
+  color: var(--foreground);
+  background: var(--background);
+  font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.contact-form button {
+  width: fit-content;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.375rem;
+  color: #ffffff;
+  background: #1d4ed8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-form button:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.contact-message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+}
+
+.contact-message-error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.contact-message-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.admin-page {
+  width: min(100% - 2rem, 80rem);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.admin-login {
+  width: min(100%, 28rem);
+  margin: 4rem auto;
+  padding: 2rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.admin-heading,
+.admin-form-actions,
+.admin-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-heading {
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.admin-heading h1,
+.admin-login h1 {
+  margin: 0 0 0.5rem;
+}
+
+.admin-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.admin-panel {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.admin-panel h2 {
+  margin: 0 0 1rem;
+}
+
+.admin-panel h2:not(:first-child) {
+  margin-top: 2rem;
+}
+
+.admin-page form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.admin-page input,
+.admin-page textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.375rem;
+  color: var(--foreground);
+  background: var(--background);
+  font: inherit;
+}
+
+.admin-page input:focus,
+.admin-page textarea:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.admin-page button {
+  width: fit-content;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.375rem;
+  color: #ffffff;
+  background: #1d4ed8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-page button:hover {
+  background: #1e40af;
+}
+
+.admin-page .button-secondary {
+  border-color: #6b7280;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.admin-page .button-secondary:hover {
+  background: rgb(107 114 128 / 15%);
+}
+
+.admin-page .button-danger {
+  border-color: #b91c1c;
+  background: #b91c1c;
+}
+
+.admin-page .button-danger:hover {
+  background: #991b1b;
+}
+
+.admin-form-actions {
+  margin-top: 0.5rem;
+}
+
+.admin-record-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-record {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.admin-record h3,
+.admin-record p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-record small {
+  color: #6b7280;
+}
+
+.admin-record-actions {
+  flex-shrink: 0;
+  align-items: flex-start;
+}
+
+.admin-message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+}
+
+.admin-message-error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.admin-message-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card {
     transition: none;
@@ -161,5 +392,13 @@ body,
 
   .project-card:hover {
     transform: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .admin-heading,
+  .admin-record {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
