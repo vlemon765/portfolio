@@ -1,12 +1,10 @@
 export type Project = {
     name: string;
-    // Each entry is shown as its own paragraph.
     description: string[];
     skills: string[];
     githubUrl?: string;
 };
 
-// To add a project, copy an entry below, edit it, and push to GitHub.
 export const projects: Project[] = [
     {
         name: "Portfolio",
