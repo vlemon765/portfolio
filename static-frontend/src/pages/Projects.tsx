@@ -9,7 +9,9 @@ export default function Projects() {
                 {projects.map((project) => (
                     <article className="project-card" key={project.name}>
                         <h2>{project.name}</h2>
-                        <p>{project.description}</p>
+                        {project.description.map((paragraph) => (
+                            <p className="project-description" key={paragraph}>{paragraph}</p>
+                        ))}
                         <ul className="project-tech-list" aria-label="Technologies used">
                             {project.skills.map((skill) => (
                                 <li key={skill}>{skill}</li>

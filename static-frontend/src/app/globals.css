@@ -122,6 +122,10 @@ body,
   margin: 0.25rem 0 0.75rem;
 }
 
+.project-description + .project-description {
+  margin-top: 0.75rem;
+}
+
 .project-type,
 .project-meta {
   color: #6b7280;
