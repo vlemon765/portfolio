@@ -10,7 +10,7 @@ The repo holds two versions of the site. The live one is fully static, so it cos
 | --- | --- | --- |
 | `static-frontend/` | The live site, deployed to Netlify | Next.js (static export), React, TypeScript, Tailwind CSS |
 | `frontend/` | Full-stack version of the site, with an admin page | Next.js, React, TypeScript, Tailwind CSS |
-| `backend/` | API for projects, contact messages and admin sign-in | ASP.NET Core, C#, Entity Framework Core, PostgreSQL |
+| `backend/` | API for projects, contact messages and admin sign-in | ASP.NET Core, C#, Entity Framework Core, PostgreSQL, REST API |
 
 ## Static site
 
